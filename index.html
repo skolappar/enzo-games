@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enzos spel</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 30% 20%, #1b2a4a, #0a0f1a 70%);
+    color: #e8eefc; padding: 2rem;
+  }
+  main { max-width: 44rem; width: 100%; }
+  h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0 0 .5rem; letter-spacing: -.02em; }
+  p.lead { color: #9fb0cc; margin: 0 0 2rem; font-size: 1.05rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  li a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 1.25rem; border-radius: .9rem; text-decoration: none;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
+    color: inherit; transition: transform .15s ease, background .15s ease;
+  }
+  li a:hover { transform: translateY(-2px); background: rgba(120,170,255,.14); }
+  li a span.hint { color: #9fb0cc; font-size: .85rem; }
+  footer { margin-top: 2.5rem; color: #6b7d99; font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Enzos spel</h1>
+  <p class="lead">Små webbläsarspel. Inga konton, inget att installera — bara att spela.</p>
+  <ul id="spel"></ul>
+  <p id="tomt" hidden style="color:#9fb0cc">Inga spel än. Varje spel är en egen mapp med sin egen <code>index.html</code>.</p>
+  <footer>Körs på agentbuild · <span id="url"></span></footer>
+</main>
+<script>
+  // Varje spel bor i en egen mapp: ./<mapp>/index.html
+  const SPEL = [
+    // { namn: "Exempel", mapp: "exempel", text: "kort beskrivning" },
+  ];
+  const lista = document.getElementById("spel");
+  for (const s of SPEL) {
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="./${s.mapp}/"><strong>${s.namn}</strong><span class="hint">${s.text || ""}</span></a>`;
+    lista.appendChild(li);
+  }
+  if (!SPEL.length) document.getElementById("tomt").hidden = false;
+  document.getElementById("url").textContent = location.host;
+</script>
+</body>
+</html>
